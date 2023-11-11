@@ -143,15 +143,20 @@
 											<ColumnDefinition Width="*" />
 											<ColumnDefinition Width="5" />
 											<ColumnDefinition Width="*" />
-										</Grid.ColumnDefinitions>	
-										<Grid.RowDefinitions>
-											<RowDefinition Height="Auto" />
-										</Grid.RowDefinitions>
+										</Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="5" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
 
 										<!-- Grid Content -->
-										<Button Grid.Column="0" Grid.Row="0" Content="Add" Click="AddQuestGoal_Click"/>
+                                        <Button Grid.Column="0" Grid.Row="0" Content="Move Up" x:Name="MoveQuestGoalUpButton" Command="{Binding Path=MoveQuestGoalUpCommand}"/>
+                                        <Button Grid.Column="2" Grid.Row="0" Content="Move Down" x:Name="MoveQuestGoalDownButton" Command="{Binding Path=MoveQuestGoalDownCommand}"/>
 
-										<Button Grid.Column="2" Grid.Row="0" Content="Remove" Click="RemoveQuestGoal_Click"/>
+                                        <Button Grid.Column="0" Grid.Row="3" Content="Add" Click="AddQuestGoal_Click"/>
+
+										<Button Grid.Column="2" Grid.Row="3" Content="Remove" Click="RemoveQuestGoal_Click"/>
 									</Grid>
 
 									<!-- Quest Goal Content -->
@@ -377,8 +382,8 @@
 										</Grid.RowDefinitions>
 
 										<!-- Grid Content -->
-										<Button Grid.Column="0" Grid.Row="0" Content="Up" Command="{Binding MoveQuestTaskUpCommand}"/>
-										<Button Grid.Column="2" Grid.Row="0" Content="Down" Command="{Binding MoveQuestTaskDownCommand}"/>
+										<Button Grid.Column="0" Grid.Row="0" Content="Move Up" x:Name="MoveQuestTaskUpButton" Command="{Binding Path=MoveQuestTaskUpCommand}"/>
+										<Button Grid.Column="2" Grid.Row="0" Content="Move Down" x:Name="MoveQuestTaskDownButton" Command="{Binding Path=MoveQuestTaskDownCommand}"/>
 										<Button Grid.Column="0" Grid.Row="2" Content="Add" Click="AddQuestTask_Click"/>
 
 										<Button Grid.Column="2" Grid.Row="2" Content="Remove" Click="RemoveQuestTask_Click"/>

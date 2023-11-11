@@ -21,10 +21,12 @@ namespace LegendaryExplorer.Tools.PlotEditor
     {
 		public QuestMapView()
 		{
-			InitializeComponent();
-            SetFromQuestMap(new BioQuestMap());
             MoveQuestTaskUpCommand = new GenericCommand(MoveQuestTaskUp, CanMoveQuestTaskUp);
             MoveQuestTaskDownCommand = new GenericCommand(MoveQuestTaskDown, CanMoveQuestTaskDown);
+            MoveQuestGoalUpCommand = new GenericCommand(MoveQuestGoalUp, CanMoveQuestGoalUp);
+            MoveQuestGoalDownCommand = new GenericCommand(MoveQuestGoalDown, CanMoveQuestGoalDown);
+			InitializeComponent();
+            SetFromQuestMap(new BioQuestMap());
         }
 
         private ObservableCollection<KeyValuePair<int, BioQuest>> _quests;
@@ -35,6 +37,8 @@ namespace LegendaryExplorer.Tools.PlotEditor
         
         public ICommand MoveQuestTaskUpCommand { get; set; }
         public ICommand MoveQuestTaskDownCommand { get; set; }
+        public ICommand MoveQuestGoalUpCommand { get; set; }
+        public ICommand MoveQuestGoalDownCommand { get; set; }
 
         public bool CanAddQuestGoal
         {
@@ -141,9 +145,11 @@ namespace LegendaryExplorer.Tools.PlotEditor
             var tasks = SelectedQuest.Value?.Tasks;
             if (tasks is null) return;
             var currentTaskIndex = tasks.IndexOf(SelectedQuestTask);
-            var taskToSwap = tasks[currentTaskIndex - 1];
-            tasks[currentTaskIndex - 1] = SelectedQuestTask;
+            var taskIndexToSwap = currentTaskIndex - 1;
+            var taskToSwap = tasks[taskIndexToSwap];
+            tasks[taskIndexToSwap] = SelectedQuestTask;
             tasks[currentTaskIndex] = taskToSwap;
+            SelectedQuestTask = tasks[taskIndexToSwap];
             OnPropertyChanged(nameof(SelectedQuest.Value.Tasks));
             OnPropertyChanged(nameof(SelectedQuestTask));
         }
@@ -153,9 +159,11 @@ namespace LegendaryExplorer.Tools.PlotEditor
             var tasks = SelectedQuest.Value?.Tasks;
             if (tasks is null) return;
             var currentTaskIndex = tasks.IndexOf(SelectedQuestTask);
-            var taskToSwap = tasks[currentTaskIndex + 1];
-            tasks[currentTaskIndex + 1] = SelectedQuestTask;
+            var taskIndexToSwap = currentTaskIndex + 1;
+            var taskToSwap = tasks[taskIndexToSwap];
+            tasks[taskIndexToSwap] = SelectedQuestTask;
             tasks[currentTaskIndex] = taskToSwap;
+            SelectedQuestTask = tasks[taskIndexToSwap];
             OnPropertyChanged(nameof(SelectedQuest.Value.Tasks));
             OnPropertyChanged(nameof(SelectedQuestTask));
         }
@@ -168,7 +176,55 @@ namespace LegendaryExplorer.Tools.PlotEditor
             }
 
             var taskLength = SelectedQuest.Value?.Tasks.Count ?? 0;
-            return SelectedQuest.Value?.Tasks.IndexOf(SelectedQuestTask) < taskLength;
+            return SelectedQuest.Value?.Tasks.IndexOf(SelectedQuestTask) + 1 < taskLength;
+        }
+
+        private bool CanMoveQuestGoalUp()
+        {
+            if (SelectedQuest.Value?.Goals == null || !SelectedQuest.Value.Goals.Any())
+            {
+                return false;
+            }
+            return SelectedQuest.Value?.Goals.IndexOf(SelectedQuestGoal) > 0;
+        }
+
+        private void MoveQuestGoalUp()
+        {
+            var goals = SelectedQuest.Value?.Goals;
+            if (goals is null) return;
+            var currentGoalIndex = goals.IndexOf(SelectedQuestGoal);
+            var goalIndexToSwap = currentGoalIndex - 1;
+            var goalToSwap = goals[goalIndexToSwap];
+            goals[goalIndexToSwap] = SelectedQuestGoal;
+            goals[currentGoalIndex] = goalToSwap;
+            SelectedQuestGoal = goals[goalIndexToSwap];
+            OnPropertyChanged(nameof(SelectedQuest.Value.Goals));
+            OnPropertyChanged(nameof(SelectedQuestGoal));
+        }
+
+        private void MoveQuestGoalDown()
+        {
+            var goals = SelectedQuest.Value?.Goals;
+            if (goals is null) return;
+            var currentGoalIndex = goals.IndexOf(SelectedQuestGoal);
+            var goalIndexToSwap = currentGoalIndex + 1;
+            var goalToSwap = goals[goalIndexToSwap];
+            goals[goalIndexToSwap] = SelectedQuestGoal;
+            goals[currentGoalIndex] = goalToSwap;
+            SelectedQuestGoal = goals[goalIndexToSwap];
+            OnPropertyChanged(nameof(SelectedQuest.Value.Goals));
+            OnPropertyChanged(nameof(SelectedQuestGoal));
+        }
+
+        public bool CanMoveQuestGoalDown()
+        {
+            if (SelectedQuest.Value?.Goals == null || !SelectedQuest.Value.Goals.Any())
+            {
+                return false;
+            }
+
+            var taskLength = SelectedQuest.Value?.Goals.Count ?? 0;
+            return SelectedQuest.Value?.Goals.IndexOf(SelectedQuestGoal) + 1 < taskLength;
         }
 
         public ObservableCollection<KeyValuePair<int, BioQuest>> Quests
