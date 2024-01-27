@@ -2768,6 +2768,7 @@ namespace LegendaryExplorer.Tools.PackageEditor
             ExportLoaders[ScriptTab_UnrealScriptIDE] = Script_Tab;
             ExportLoaders[RADLauncherTab_BIKLauncher] = RADLaunch_Tab;
             ExportLoaders[AnimNodeTab_AnimNodeLoader] = AnimNode_Tab;
+            ExportLoaders[CodexMapTab_CodexMapLoader] = CodexMap_Tab;
 
 
             InterpreterTab_Interpreter.SetParentNameList(NamesList); //reference to this control for name editor set

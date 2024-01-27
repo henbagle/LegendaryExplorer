@@ -113,6 +113,7 @@
 		<PackageReference Include="BinaryPack" Version="1.0.3" />
 		<PackageReference Include="CliWrap" Version="3.6.4" />
 		<PackageReference Include="ClosedXML" Version="0.97.0" />
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
 		<PackageReference Include="FontAwesome5" Version="2.1.11" />
 		<PackageReference Include="gong-wpf-dragdrop" Version="3.2.1" />
 		<PackageReference Include="Gu.Wpf.DataGrid2D" Version="0.2.4" />
